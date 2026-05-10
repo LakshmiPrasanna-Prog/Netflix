@@ -1,0 +1,890 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Netflix Clone – Stream movies and TV shows anytime, anywhere." />
+    <meta name="theme-color" content="#141414" />
+    <title>Netflix – Watch TV Shows Online, Watch Movies Online</title>
+
+    <!-- Preload critical CSS -->
+    <link rel="preload" href="style.css" as="style" />
+    <link rel="stylesheet" href="style.css" />
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+    <!-- Favicon placeholder -->
+    <link rel="icon"
+        href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎬</text></svg>" />
+</head>
+
+<body>
+
+    <!-- ===== NAVBAR ===== -->
+    <header class="navbar" id="main-navbar" role="banner">
+        <div class="navbar__container">
+
+            <!-- Left: Logo + Primary Nav Links -->
+            <div class="navbar__left">
+
+                <!-- Netflix SVG Logo -->
+                <a href="#" class="navbar__logo" id="logo-link" aria-label="Netflix Home">
+                    <span class="navbar__logo-text">NETFLIX</span>
+                </a>
+
+                <!-- Primary Navigation Links (hidden on mobile) -->
+                <nav class="navbar__nav" id="primary-nav" aria-label="Primary navigation">
+                    <ul class="navbar__nav-list" role="list">
+                        <li><a href="#" class="navbar__nav-link navbar__nav-link--active" id="nav-home">Home</a></li>
+                        <li><a href="#" class="navbar__nav-link" id="nav-series">TV Shows</a></li>
+                        <li><a href="#" class="navbar__nav-link" id="nav-movies">Movies</a></li>
+                        <li><a href="#" class="navbar__nav-link" id="nav-new">New &amp; Popular</a></li>
+                        <li><a href="#" class="navbar__nav-link" id="nav-list">My List</a></li>
+                        <li><a href="#" class="navbar__nav-link" id="nav-languages">Browse by Languages</a></li>
+                    </ul>
+                </nav>
+
+                <!-- Mobile "Browse" dropdown trigger -->
+                <div class="navbar__browse" id="browse-trigger" aria-haspopup="true" aria-expanded="false">
+                    <span>Browse</span>
+                    <svg class="navbar__browse-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="2.5" aria-hidden="true">
+                        <polyline points="6 9 12 15 18 9"></polyline>
+                    </svg>
+
+                    <!-- Dropdown -->
+                    <div class="navbar__browse-dropdown" id="browse-dropdown" role="menu" aria-label="Browse menu">
+                        <a href="#" class="navbar__dropdown-link navbar__dropdown-link--active" role="menuitem">Home</a>
+                        <a href="#" class="navbar__dropdown-link" role="menuitem">TV Shows</a>
+                        <a href="#" class="navbar__dropdown-link" role="menuitem">Movies</a>
+                        <a href="#" class="navbar__dropdown-link" role="menuitem">New &amp; Popular</a>
+                        <a href="#" class="navbar__dropdown-link" role="menuitem">My List</a>
+                        <a href="#" class="navbar__dropdown-link" role="menuitem">Browse by Languages</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right: Icons + Sign-In -->
+            <div class="navbar__right">
+
+                <!-- Inline Expanding Search (Netflix style) -->
+                <div class="navbar__search-wrap" id="navbar-search-wrap">
+                    <button class="navbar__search-icon-btn" id="search-btn" aria-label="Search" aria-expanded="false">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18"
+                            height="18" aria-hidden="true">
+                            <circle cx="11" cy="11" r="8"></circle>
+                            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                        </svg>
+                    </button>
+                    <input type="search" id="search-input" class="navbar__search-field"
+                        placeholder="Titles, people, genres" autocomplete="off" spellcheck="false"
+                        aria-label="Search Netflix" />
+                    <!-- Results dropdown -->
+                    <div class="navbar__search-dropdown" id="search-results" role="listbox" aria-label="Search results">
+                    </div>
+                </div>
+
+                <!-- Kids Icon (hidden on small screens) -->
+                <a href="#" class="navbar__kids-link" id="kids-link" aria-label="Netflix Kids">KIDS</a>
+
+                <!-- Bell / Notifications -->
+                <button class="navbar__icon-btn navbar__bell-btn" id="notifications-btn" aria-label="Notifications">
+                    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                        <path
+                            d="M12 22c1.1 0 2-.9 2-2H10a2 2 0 002 2zm6-6V11c0-3.07-1.64-5.64-4.5-6.32V4a1.5 1.5 0 00-3 0v.68C7.63 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2z" />
+                    </svg>
+                    <span class="navbar__bell-badge" aria-label="3 new notifications">3</span>
+                </button>
+
+                <!-- Avatar + Profile Dropdown -->
+                <div class="navbar__profile" id="profile-trigger" aria-haspopup="true" aria-expanded="false">
+                    <div class="navbar__avatar" id="profile-avatar" aria-label="Profile menu">
+                        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                            <path
+                                d="M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4 7.2 4.5 7.2 7.2 9.3 12 12 12zm0 2.4c-3.2 0-9.6 1.6-9.6 4.8v2.4h19.2v-2.4c0-3.2-6.4-4.8-9.6-4.8z" />
+                        </svg>
+                    </div>
+                    <svg class="navbar__profile-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="2.5" aria-hidden="true">
+                        <polyline points="6 9 12 15 18 9"></polyline>
+                    </svg>
+
+                    <!-- Profile Dropdown -->
+                    <div class="navbar__profile-dropdown" id="profile-dropdown" role="menu"
+                        aria-label="Profile options">
+                        <div class="navbar__profile-dropdown-header">
+                            <div class="navbar__profile-item" role="menuitem">
+                                <div class="navbar__profile-icon navbar__profile-icon--blue"></div>
+                                <span>Profile 1</span>
+                            </div>
+                            <div class="navbar__profile-item" role="menuitem">
+                                <div class="navbar__profile-icon navbar__profile-icon--red"></div>
+                                <span>Kids</span>
+                            </div>
+                        </div>
+                        <div class="navbar__profile-dropdown-divider"></div>
+                        <a href="#" class="navbar__profile-option" role="menuitem" id="manage-profiles">Manage
+                            Profiles</a>
+                        <a href="#" class="navbar__profile-option" role="menuitem" id="transfer-profile">Transfer
+                            Profile</a>
+                        <a href="#" class="navbar__profile-option" role="menuitem" id="account-link">Account</a>
+                        <a href="#" class="navbar__profile-option" role="menuitem" id="help-center">Help Center</a>
+                        <div class="navbar__profile-dropdown-divider"></div>
+                        <a href="#" class="navbar__profile-signout" role="menuitem" id="sign-out">Sign out of
+                            Netflix</a>
+                    </div>
+                </div>
+
+                <!-- Sign-In Button (visible when logged out) -->
+                <a href="#" class="navbar__signin-btn" id="signin-btn" role="button">Sign In</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- ===== HERO SECTION — Netflix Landing Page Style ===== -->
+    <main id="main-content">
+
+        <!-- Hero -->
+        <section class="hero" id="hero-section" aria-labelledby="hero-title">
+
+            <!-- Layered overlays -->
+            <div class="hero__bg-overlay"></div>
+            <div class="hero__bottom-fade"></div>
+
+            <!-- Centered content block -->
+            <div class="hero__content">
+
+                <!-- Badge -->
+                <div class="hero__badge" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="var(--netflix-red)" width="18" height="18">
+                        <polygon
+                            points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+                    </svg>
+                    <span>#1 in streaming worldwide</span>
+                </div>
+
+                <!-- Headline -->
+                <h1 class="hero__title" id="hero-title">
+                    Unlimited movies,<br>TV shows, and more
+                </h1>
+
+                <!-- Sub-headline -->
+                <p class="hero__subtitle">Starts at ₹149. Cancel anytime.</p>
+
+                <!-- CTA description -->
+                <p class="hero__cta-label">
+                    Ready to watch? Enter your email to create or restart your membership.
+                </p>
+
+                <!-- Email + Get Started -->
+                <form class="hero__cta-form" id="hero-cta-form" novalidate aria-label="Sign up form">
+                    <div class="hero__input-wrap">
+                        <input type="email" id="hero-email" class="hero__email-input" placeholder=" "
+                            autocomplete="email" aria-label="Email address" required />
+                        <label for="hero-email" class="hero__email-label">Email address</label>
+                    </div>
+                    <button type="submit" class="hero__get-started-btn" id="get-started-btn" aria-label="Get Started">
+                        Get Started
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+                            aria-hidden="true">
+                            <polyline points="9 18 15 12 9 6"></polyline>
+                        </svg>
+                    </button>
+                </form>
+
+                <!-- Trust signals -->
+                <div class="hero__trust" aria-label="Why Netflix">
+                    <div class="hero__trust-item">
+                        <svg viewBox="0 0 24 24" fill="currentColor" width="20" height="20" aria-hidden="true">
+                            <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z" />
+                        </svg>
+                        <span>No ads</span>
+                    </div>
+                    <div class="hero__trust-divider" aria-hidden="true"></div>
+                    <div class="hero__trust-item">
+                        <svg viewBox="0 0 24 24" fill="currentColor" width="20" height="20" aria-hidden="true">
+                            <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z" />
+                        </svg>
+                        <span>Cancel anytime</span>
+                    </div>
+                    <div class="hero__trust-divider" aria-hidden="true"></div>
+                    <div class="hero__trust-item">
+                        <svg viewBox="0 0 24 24" fill="currentColor" width="20" height="20" aria-hidden="true">
+                            <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z" />
+                        </svg>
+                        <span>Watch on any device</span>
+                    </div>
+                </div>
+
+            </div><!-- /hero__content -->
+
+            <!-- Scroll cue -->
+            <div class="hero__scroll-cue" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <polyline points="6 9 12 15 18 9"></polyline>
+                </svg>
+            </div>
+
+        </section><!-- /hero -->
+
+        <!-- ===== SECTION DIVIDER ===== -->
+        <div class="section-divider" role="separator" aria-hidden="true"></div>
+
+        <!-- ===== FEATURES STRIP ===== -->
+        <section class="features" id="features-section" aria-label="Netflix features">
+            <div class="features__container">
+
+                <!-- Feature 1 -->
+                <article class="feature-card" id="feature-tv">
+                    <div class="feature-card__text">
+                        <h2 class="feature-card__title">Enjoy on your TV</h2>
+                        <p class="feature-card__desc">
+                            Watch on Smart TVs, PlayStation, Xbox, Chromecast, Apple TV,
+                            Blu-ray players, and more.
+                        </p>
+                    </div>
+                    <div class="feature-card__media">
+                        <div class="feature-card__img-wrap feature-card__img-wrap--tv">
+                            <div class="feature-card__tv-screen">
+                                <div class="feature-card__tv-content">
+                                    <div class="feature-card__tv-bar"></div>
+                                    <div class="feature-card__tv-bar feature-card__tv-bar--short"></div>
+                                    <div class="feature-card__tv-bar feature-card__tv-bar--med"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Feature 2 -->
+                <article class="feature-card feature-card--reverse" id="feature-download">
+                    <div class="feature-card__text">
+                        <h2 class="feature-card__title">Download your shows to watch offline</h2>
+                        <p class="feature-card__desc">
+                            Save your favourites easily and always have something to watch —
+                            even when you're without internet.
+                        </p>
+                        <!-- Download pill animation -->
+                        <div class="feature-card__download-pill" aria-hidden="true">
+                            <div class="feature-card__download-icon">
+                                <svg viewBox="0 0 24 24" fill="currentColor" width="28" height="28">
+                                    <path d="M5 20h14v-2H5v2zm7-18l-7 7h4v6h6v-6h4z" transform="rotate(180,12,12)" />
+                                </svg>
+                            </div>
+                            <div class="feature-card__download-info">
+                                <span class="feature-card__download-title">Stranger Things</span>
+                                <span class="feature-card__download-status">Downloading…</span>
+                            </div>
+                            <div class="feature-card__download-bars" aria-hidden="true">
+                                <span></span><span></span><span></span><span></span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="feature-card__media">
+                        <div class="feature-card__img-wrap feature-card__img-wrap--phone">
+                            <div class="feature-card__phone">
+                                <div class="feature-card__phone-screen">
+                                    <div class="feature-card__phone-thumb"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Feature 3 -->
+                <article class="feature-card" id="feature-everywhere">
+                    <div class="feature-card__text">
+                        <h2 class="feature-card__title">Watch everywhere</h2>
+                        <p class="feature-card__desc">
+                            Stream unlimited movies and TV shows on your phone, tablet,
+                            laptop, and TV.
+                        </p>
+                    </div>
+                    <div class="feature-card__media">
+                        <div class="feature-card__devices" aria-label="Multiple device illustration">
+                            <div class="feature-card__device feature-card__device--laptop"></div>
+                            <div class="feature-card__device feature-card__device--tablet"></div>
+                            <div class="feature-card__device feature-card__device--phone2"></div>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Feature 4 -->
+                <article class="feature-card feature-card--reverse" id="feature-kids">
+                    <div class="feature-card__text">
+                        <h2 class="feature-card__title">Create profiles for kids</h2>
+                        <p class="feature-card__desc">
+                            Send kids on adventures with their favourite characters in a space
+                            made just for them — free with your membership.
+                        </p>
+                    </div>
+                    <div class="feature-card__media">
+                        <div class="feature-card__kids-icons" aria-hidden="true">
+                            <div class="feature-card__kid-icon feature-card__kid-icon--1">🦁</div>
+                            <div class="feature-card__kid-icon feature-card__kid-icon--2">🚀</div>
+                            <div class="feature-card__kid-icon feature-card__kid-icon--3">🦄</div>
+                            <div class="feature-card__kid-icon feature-card__kid-icon--4">🐠</div>
+                        </div>
+                    </div>
+                </article>
+
+            </div>
+        </section><!-- /features -->
+
+        <!-- ===== SECTION DIVIDER ===== -->
+        <div class="section-divider" role="separator" aria-hidden="true"></div>
+
+        <!-- ===== FOOTER CTA ===== -->
+        <section class="footer-cta" id="footer-cta" aria-label="Sign up call to action">
+            <h2 class="footer-cta__title">Ready to watch? Enter your email to create or restart your membership.</h2>
+            <form class="hero__cta-form footer-cta__form" id="footer-cta-form" novalidate aria-label="Sign up form">
+                <div class="hero__input-wrap">
+                    <input type="email" id="footer-email" class="hero__email-input" placeholder=" " autocomplete="email"
+                        aria-label="Email address" required />
+                    <label for="footer-email" class="hero__email-label">Email address</label>
+                </div>
+                <button type="submit" class="hero__get-started-btn" id="footer-get-started-btn">
+                    Get Started
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+                        <polyline points="9 18 15 12 9 6"></polyline>
+                    </svg>
+                </button>
+            </form>
+        </section>
+
+        <!-- ===== MOVIE ROWS ===== -->
+        <section class="rows-section" id="movie-rows" aria-label="Browse content">
+
+            <!-- Row 1: Trending Now -->
+            <div class="row" id="row-trending">
+                <div class="row__header">
+                    <h2 class="row__title">Trending Now</h2>
+                    <a href="#" class="row__see-all" id="see-all-trending">Explore All <svg viewBox="0 0 24 24"
+                            fill="none" stroke="currentColor" stroke-width="2.5" width="14" height="14">
+                            <polyline points="9 18 15 12 9 6"></polyline>
+                        </svg></a>
+                </div>
+                <div class="row__track-wrap">
+                    <button class="row__nav row__nav--prev" aria-label="Scroll left"
+                        data-row="row-trending">&#8249;</button>
+                    <div class="row__track" id="track-trending" role="list">
+                        <div class="card" role="listitem" tabindex="0" id="card-t1" style="--card-color:#831010"><span
+                                class="card__num">1</span>
+                            <div class="card__inner" style="background:linear-gradient(135deg,#831010,#141414)">
+                                <div class="card__title-overlay">Stranger Things</div>
+                            </div>
+                            <div class="card__info">
+                                <p class="card__name">Stranger Things</p>
+                                <div class="card__meta"><span class="card__match">97% Match</span><span
+                                        class="card__age">TV-14</span><span class="card__seasons">4 Seasons</span></div>
+                                <div class="card__genres">Sci-Fi · Drama · Horror</div>
+                            </div>
+                        </div>
+                        <div class="card" role="listitem" tabindex="0" id="card-t2" style="--card-color:#0f3460"><span
+                                class="card__num">2</span>
+                            <div class="card__inner" style="background:linear-gradient(135deg,#0f3460,#141414)">
+                                <div class="card__title-overlay">Wednesday</div>
+                            </div>
+                            <div class="card__info">
+                                <p class="card__name">Wednesday</p>
+                                <div class="card__meta"><span class="card__match">95% Match</span><span
+                                        class="card__age">TV-14</span><span class="card__seasons">1 Season</span></div>
+                                <div class="card__genres">Comedy · Horror · Mystery</div>
+                            </div>
+                        </div>
+                        <div class="card" role="listitem" tabindex="0" id="card-t3" style="--card-color:#1a472a"><span
+                                class="card__num">3</span>
+                            <div class="card__inner" style="background:linear-gradient(135deg,#1a472a,#141414)">
+                                <div class="card__title-overlay">The Witcher</div>
+                            </div>
+                            <div class="card__info">
+                                <p class="card__name">The Witcher</p>
+                                <div class="card__meta"><span class="card__match">92% Match</span><span
+                                        class="card__age">TV-MA</span><span class="card__seasons">3 Seasons</span></div>
+                                <div class="card__genres">Fantasy · Action · Adventure</div>
+                            </div>
+                        </div>
+                        <div class="card" role="listitem" tabindex="0" id="card-t4" style="--card-color:#4a1942"><span
+                                class="card__num">4</span>
+                            <div class="card__inner" style="background:linear-gradient(135deg,#4a1942,#141414)">
+                                <div class="card__title-overlay">Bridgerton</div>
+                            </div>
+                            <div class="card__info">
+                                <p class="card__name">Bridgerton</p>
+                                <div class="card__meta"><span class="card__match">90% Match</span><span
+                                        class="card__age">TV-MA</span><span class="card__seasons">3 Seasons</span></div>
+                                <div class="card__genres">Romance · Drama · Period</div>
+                            </div>
+                        </div>
+                        <div class="card" role="listitem" tabindex="0" id="card-t5" style="--card-color:#7b3f00"><span
+                                class="card__num">5</span>
+                            <div class="card__inner" style="background:linear-gradient(135deg,#7b3f00,#141414)">
+                                <div class="card__title-overlay">Squid Game</div>
+                            </div>
+                            <div class="card__info">
+                                <p class="card__name">Squid Game</p>
+                                <div class="card__meta"><span class="card__match">99% Match</span><span
+                                        class="card__age">TV-MA</span><span class="card__seasons">2 Seasons</span></div>
+                                <div class="card__genres">Thriller · Drama · Korean</div>
+                            </div>
+                        </div>
+                        <div class="card" role="listitem" tabindex="0" id="card-t6" style="--card-color:#1b4965"><span
+                                class="card__num">6</span>
+                            <div class="card__inner" style="background:linear-gradient(135deg,#1b4965,#141414)">
+                                <div class="card__title-overlay">Ozark</div>
+                            </div>
+                            <div class="card__info">
+                                <p class="card__name">Ozark</p>
+                                <div class="card__meta"><span class="card__match">93% Match</span><span
+                                        class="card__age">TV-MA</span><span class="card__seasons">4 Seasons</span></div>
+                                <div class="card__genres">Crime · Drama · Thriller</div>
+                            </div>
+                        </div>
+                        <div class="card" role="listitem" tabindex="0" id="card-t7" style="--card-color:#2d0922"><span
+                                class="card__num">7</span>
+                            <div class="card__inner" style="background:linear-gradient(135deg,#2d0922,#141414)">
+                                <div class="card__title-overlay">You</div>
+                            </div>
+                            <div class="card__info">
+                                <p class="card__name">You</p>
+                                <div class="card__meta"><span class="card__match">91% Match</span><span
+                                        class="card__age">TV-MA</span><span class="card__seasons">4 Seasons</span></div>
+                                <div class="card__genres">Thriller · Drama · Psychological</div>
+                            </div>
+                        </div>
+                        <div class="card" role="listitem" tabindex="0" id="card-t8" style="--card-color:#003049"><span
+                                class="card__num">8</span>
+                            <div class="card__inner" style="background:linear-gradient(135deg,#003049,#141414)">
+                                <div class="card__title-overlay">Black Mirror</div>
+                            </div>
+                            <div class="card__info">
+                                <p class="card__name">Black Mirror</p>
+                                <div class="card__meta"><span class="card__match">88% Match</span><span
+                                        class="card__age">TV-MA</span><span class="card__seasons">6 Seasons</span></div>
+                                <div class="card__genres">Sci-Fi · Anthology · Thriller</div>
+                            </div>
+                        </div>
+                    </div>
+                    <button class="row__nav row__nav--next" aria-label="Scroll right"
+                        data-row="row-trending">&#8250;</button>
+                </div>
+            </div>
+
+            <!-- Row 2: New Releases -->
+            <div class="row" id="row-new">
+                <div class="row__header">
+                    <h2 class="row__title">New Releases <span class="row__title-badge">NEW</span></h2>
+                    <a href="#" class="row__see-all" id="see-all-new">Explore All <svg viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2.5" width="14" height="14">
+                            <polyline points="9 18 15 12 9 6"></polyline>
+                        </svg></a>
+                </div>
+                <div class="row__track-wrap">
+                    <button class="row__nav row__nav--prev" aria-label="Scroll left" data-row="row-new">&#8249;</button>
+                    <div class="row__track" id="track-new" role="list">
+                        <div class="card card--wide" role="listitem" tabindex="0" id="card-n1"
+                            style="--card-color:#3d0c02">
+                            <div class="card__inner" style="background:linear-gradient(135deg,#3d0c02,#141414)">
+                                <div class="card__badge-new">NEW</div>
+                                <div class="card__title-overlay">The Crown</div>
+                            </div>
+                            <div class="card__info">
+                                <p class="card__name">The Crown</p>
+                                <div class="card__meta"><span class="card__match">94% Match</span><span
+                                        class="card__age">TV-MA</span><span class="card__seasons">6 Seasons</span></div>
+                                <div class="card__genres">Drama · Historical · Biography</div>
+                            </div>
+                        </div>
+                        <div class="card card--wide" role="listitem" tabindex="0" id="card-n2"
+                            style="--card-color:#0a2342">
+                            <div class="card__inner" style="background:linear-gradient(135deg,#0a2342,#141414)">
+                                <div class="card__badge-new">NEW</div>
+                                <div class="card__title-overlay">Peaky Blinders</div>
+                            </div>
+                            <div class="card__info">
+                                <p class="card__name">Peaky Blinders</p>
+                                <div class="card__meta"><span class="card__match">96% Match</span><span
+                                        class="card__age">TV-MA</span><span class="card__seasons">6 Seasons</span></div>
+                                <div class="card__genres">Crime · Drama · Period</div>
+                            </div>
+                        </div>
+                        <div class="card card--wide" role="listitem" tabindex="0" id="card-n3"
+                            style="--card-color:#1c3144">
+                            <div class="card__inner" style="background:linear-gradient(135deg,#1c3144,#141414)">
+                                <div class="card__badge-new">NEW</div>
+                                <div class="card__title-overlay">Dark</div>
+                            </div>
+                            <div class="card__info">
+                                <p class="card__name">Dark</p>
+                                <div class="card__meta"><span class="card__match">97% Match</span><span
+                                        class="card__age">TV-MA</span><span class="card__seasons">3 Seasons</span></div>
+                                <div class="card__genres">Sci-Fi · Thriller · German</div>
+                            </div>
+                        </div>
+                        <div class="card card--wide" role="listitem" tabindex="0" id="card-n4"
+                            style="--card-color:#2c1654">
+                            <div class="card__inner" style="background:linear-gradient(135deg,#2c1654,#141414)">
+                                <div class="card__badge-new">NEW</div>
+                                <div class="card__title-overlay">Mindhunter</div>
+                            </div>
+                            <div class="card__info">
+                                <p class="card__name">Mindhunter</p>
+                                <div class="card__meta"><span class="card__match">95% Match</span><span
+                                        class="card__age">TV-MA</span><span class="card__seasons">2 Seasons</span></div>
+                                <div class="card__genres">Crime · Drama · Psychological</div>
+                            </div>
+                        </div>
+                        <div class="card card--wide" role="listitem" tabindex="0" id="card-n5"
+                            style="--card-color:#1a3a2a">
+                            <div class="card__inner" style="background:linear-gradient(135deg,#1a3a2a,#141414)">
+                                <div class="card__badge-new">NEW</div>
+                                <div class="card__title-overlay">Breaking Bad</div>
+                            </div>
+                            <div class="card__info">
+                                <p class="card__name">Breaking Bad</p>
+                                <div class="card__meta"><span class="card__match">99% Match</span><span
+                                        class="card__age">TV-MA</span><span class="card__seasons">5 Seasons</span></div>
+                                <div class="card__genres">Crime · Drama · Thriller</div>
+                            </div>
+                        </div>
+                        <div class="card card--wide" role="listitem" tabindex="0" id="card-n6"
+                            style="--card-color:#3b1f0a">
+                            <div class="card__inner" style="background:linear-gradient(135deg,#3b1f0a,#141414)">
+                                <div class="card__badge-new">NEW</div>
+                                <div class="card__title-overlay">Narcos</div>
+                            </div>
+                            <div class="card__info">
+                                <p class="card__name">Narcos</p>
+                                <div class="card__meta"><span class="card__match">93% Match</span><span
+                                        class="card__age">TV-MA</span><span class="card__seasons">3 Seasons</span></div>
+                                <div class="card__genres">Crime · Drama · Biography</div>
+                            </div>
+                        </div>
+
+                        <!-- ★ DEMO PLAYABLE CARD ★ -->
+                        <div class="card card--wide" role="listitem" tabindex="0" id="card-bbb"
+                            style="--card-color:#e07b00">
+                            <div class="card__inner"
+                                style="background:linear-gradient(135deg,#e07b00 0%,#6b3300 60%,#141414 100%)">
+                                <div class="card__badge-new" style="background:#ff9500">▶ DEMO</div>
+                                <div class="card__title-overlay" style="color:#fff;font-size:0.85rem">Big Buck Bunny
+                                </div>
+                            </div>
+                            <div class="card__info">
+                                <p class="card__name">Big Buck Bunny</p>
+                                <div class="card__meta">
+                                    <span class="card__match">100% Match</span>
+                                    <span class="card__age">G</span>
+                                    <span class="card__seasons">9 min</span>
+                                </div>
+                                <div class="card__genres">Animation · Comedy · Free to Watch</div>
+                            </div>
+                        </div>
+
+                    </div>
+                    <button class="row__nav row__nav--next" aria-label="Scroll right"
+                        data-row="row-new">&#8250;</button>
+                </div>
+            </div>
+
+            <!-- Row 3: Top Picks for You -->
+            <div class="row" id="row-picks">
+                <div class="row__header">
+                    <h2 class="row__title">Top Picks for You</h2>
+                </div>
+                <div class="row__track-wrap">
+                    <button class="row__nav row__nav--prev" aria-label="Scroll left"
+                        data-row="row-picks">&#8249;</button>
+                    <div class="row__track" id="track-picks" role="list">
+                        <div class="card" role="listitem" tabindex="0" id="card-p1" style="--card-color:#5c0029">
+                            <div class="card__inner" style="background:linear-gradient(135deg,#5c0029,#141414)">
+                                <div class="card__title-overlay">Money Heist</div>
+                            </div>
+                            <div class="card__info">
+                                <p class="card__name">Money Heist</p>
+                                <div class="card__meta"><span class="card__match">98% Match</span><span
+                                        class="card__age">TV-MA</span><span class="card__seasons">5 Seasons</span></div>
+                                <div class="card__genres">Crime · Thriller · Spanish</div>
+                            </div>
+                        </div>
+                        <div class="card" role="listitem" tabindex="0" id="card-p2" style="--card-color:#0d3b53">
+                            <div class="card__inner" style="background:linear-gradient(135deg,#0d3b53,#141414)">
+                                <div class="card__title-overlay">Altered Carbon</div>
+                            </div>
+                            <div class="card__info">
+                                <p class="card__name">Altered Carbon</p>
+                                <div class="card__meta"><span class="card__match">89% Match</span><span
+                                        class="card__age">TV-MA</span><span class="card__seasons">2 Seasons</span></div>
+                                <div class="card__genres">Sci-Fi · Cyberpunk · Action</div>
+                            </div>
+                        </div>
+                        <div class="card" role="listitem" tabindex="0" id="card-p3" style="--card-color:#1f3a1f">
+                            <div class="card__inner" style="background:linear-gradient(135deg,#1f3a1f,#141414)">
+                                <div class="card__title-overlay">Cobra Kai</div>
+                            </div>
+                            <div class="card__info">
+                                <p class="card__name">Cobra Kai</p>
+                                <div class="card__meta"><span class="card__match">91% Match</span><span
+                                        class="card__age">TV-14</span><span class="card__seasons">6 Seasons</span></div>
+                                <div class="card__genres">Action · Drama · Martial Arts</div>
+                            </div>
+                        </div>
+                        <div class="card" role="listitem" tabindex="0" id="card-p4" style="--card-color:#2e1a47">
+                            <div class="card__inner" style="background:linear-gradient(135deg,#2e1a47,#141414)">
+                                <div class="card__title-overlay">The OA</div>
+                            </div>
+                            <div class="card__info">
+                                <p class="card__name">The OA</p>
+                                <div class="card__meta"><span class="card__match">86% Match</span><span
+                                        class="card__age">TV-MA</span><span class="card__seasons">2 Seasons</span></div>
+                                <div class="card__genres">Mystery · Sci-Fi · Drama</div>
+                            </div>
+                        </div>
+                        <div class="card" role="listitem" tabindex="0" id="card-p5" style="--card-color:#3d2b00">
+                            <div class="card__inner" style="background:linear-gradient(135deg,#3d2b00,#141414)">
+                                <div class="card__title-overlay">Lupin</div>
+                            </div>
+                            <div class="card__info">
+                                <p class="card__name">Lupin</p>
+                                <div class="card__meta"><span class="card__match">93% Match</span><span
+                                        class="card__age">TV-MA</span><span class="card__seasons">3 Parts</span></div>
+                                <div class="card__genres">Crime · Thriller · French</div>
+                            </div>
+                        </div>
+                        <div class="card" role="listitem" tabindex="0" id="card-p6" style="--card-color:#1a2a1a">
+                            <div class="card__inner" style="background:linear-gradient(135deg,#1a2a1a,#141414)">
+                                <div class="card__title-overlay">Haunting of Hill House</div>
+                            </div>
+                            <div class="card__info">
+                                <p class="card__name">Haunting of Hill House</p>
+                                <div class="card__meta"><span class="card__match">96% Match</span><span
+                                        class="card__age">TV-MA</span><span class="card__seasons">1 Season</span></div>
+                                <div class="card__genres">Horror · Drama · Supernatural</div>
+                            </div>
+                        </div>
+                        <div class="card" role="listitem" tabindex="0" id="card-p7" style="--card-color:#3b0a0a">
+                            <div class="card__inner" style="background:linear-gradient(135deg,#3b0a0a,#141414)">
+                                <div class="card__title-overlay">Daredevil</div>
+                            </div>
+                            <div class="card__info">
+                                <p class="card__name">Daredevil</p>
+                                <div class="card__meta"><span class="card__match">94% Match</span><span
+                                        class="card__age">TV-MA</span><span class="card__seasons">3 Seasons</span></div>
+                                <div class="card__genres">Action · Superhero · Crime</div>
+                            </div>
+                        </div>
+                    </div>
+                    <button class="row__nav row__nav--next" aria-label="Scroll right"
+                        data-row="row-picks">&#8250;</button>
+                </div>
+            </div>
+
+            <!-- Row 4: Continue Watching -->
+            <div class="row" id="row-continue">
+                <div class="row__header">
+                    <h2 class="row__title">Continue Watching</h2>
+                </div>
+                <div class="row__track-wrap">
+                    <button class="row__nav row__nav--prev" aria-label="Scroll left"
+                        data-row="row-continue">&#8249;</button>
+                    <div class="row__track" id="track-continue" role="list">
+                        <div class="card card--progress" role="listitem" tabindex="0" id="card-c1"
+                            style="--card-color:#5c1a1a">
+                            <div class="card__inner" style="background:linear-gradient(135deg,#5c1a1a,#141414)">
+                                <div class="card__title-overlay">Stranger Things</div>
+                            </div>
+                            <div class="card__progress-bar">
+                                <div class="card__progress-fill" style="width:65%"></div>
+                            </div>
+                            <div class="card__info">
+                                <p class="card__name">Stranger Things</p>
+                                <div class="card__meta"><span class="card__ep">S4 E7 • 45 min left</span></div>
+                            </div>
+                        </div>
+                        <div class="card card--progress" role="listitem" tabindex="0" id="card-c2"
+                            style="--card-color:#0a2b4a">
+                            <div class="card__inner" style="background:linear-gradient(135deg,#0a2b4a,#141414)">
+                                <div class="card__title-overlay">Dark</div>
+                            </div>
+                            <div class="card__progress-bar">
+                                <div class="card__progress-fill" style="width:30%"></div>
+                            </div>
+                            <div class="card__info">
+                                <p class="card__name">Dark</p>
+                                <div class="card__meta"><span class="card__ep">S2 E3 • 38 min left</span></div>
+                            </div>
+                        </div>
+                        <div class="card card--progress" role="listitem" tabindex="0" id="card-c3"
+                            style="--card-color:#2a3d1a">
+                            <div class="card__inner" style="background:linear-gradient(135deg,#2a3d1a,#141414)">
+                                <div class="card__title-overlay">Breaking Bad</div>
+                            </div>
+                            <div class="card__progress-bar">
+                                <div class="card__progress-fill" style="width:80%"></div>
+                            </div>
+                            <div class="card__info">
+                                <p class="card__name">Breaking Bad</p>
+                                <div class="card__meta"><span class="card__ep">S5 E14 • 12 min left</span></div>
+                            </div>
+                        </div>
+                        <div class="card card--progress" role="listitem" tabindex="0" id="card-c4"
+                            style="--card-color:#3a1f5c">
+                            <div class="card__inner" style="background:linear-gradient(135deg,#3a1f5c,#141414)">
+                                <div class="card__title-overlay">Wednesday</div>
+                            </div>
+                            <div class="card__progress-bar">
+                                <div class="card__progress-fill" style="width:50%"></div>
+                            </div>
+                            <div class="card__info">
+                                <p class="card__name">Wednesday</p>
+                                <div class="card__meta"><span class="card__ep">S1 E4 • 25 min left</span></div>
+                            </div>
+                        </div>
+                        <div class="card card--progress" role="listitem" tabindex="0" id="card-c5"
+                            style="--card-color:#4a2800">
+                            <div class="card__inner" style="background:linear-gradient(135deg,#4a2800,#141414)">
+                                <div class="card__title-overlay">Squid Game</div>
+                            </div>
+                            <div class="card__progress-bar">
+                                <div class="card__progress-fill" style="width:90%"></div>
+                            </div>
+                            <div class="card__info">
+                                <p class="card__name">Squid Game</p>
+                                <div class="card__meta"><span class="card__ep">S1 E9 • 8 min left</span></div>
+                            </div>
+                        </div>
+                    </div>
+                    <button class="row__nav row__nav--next" aria-label="Scroll right"
+                        data-row="row-continue">&#8250;</button>
+                </div>
+            </div>
+
+            <!-- Row 5: Award Winners -->
+            <div class="row" id="row-awards">
+                <div class="row__header">
+                    <h2 class="row__title">🏆 Award Winners</h2>
+                    <a href="#" class="row__see-all" id="see-all-awards">Explore All <svg viewBox="0 0 24 24"
+                            fill="none" stroke="currentColor" stroke-width="2.5" width="14" height="14">
+                            <polyline points="9 18 15 12 9 6"></polyline>
+                        </svg></a>
+                </div>
+                <div class="row__track-wrap">
+                    <button class="row__nav row__nav--prev" aria-label="Scroll left"
+                        data-row="row-awards">&#8249;</button>
+                    <div class="row__track" id="track-awards" role="list">
+                        <div class="card" role="listitem" tabindex="0" id="card-a1" style="--card-color:#3b3000">
+                            <div class="card__inner" style="background:linear-gradient(135deg,#3b3000,#141414)">
+                                <div class="card__badge-award">⭐ Emmy</div>
+                                <div class="card__title-overlay">Succession</div>
+                            </div>
+                            <div class="card__info">
+                                <p class="card__name">Succession</p>
+                                <div class="card__meta"><span class="card__match">98% Match</span><span
+                                        class="card__age">TV-MA</span><span class="card__seasons">4 Seasons</span></div>
+                                <div class="card__genres">Drama · Satire</div>
+                            </div>
+                        </div>
+                        <div class="card" role="listitem" tabindex="0" id="card-a2" style="--card-color:#001a3b">
+                            <div class="card__inner" style="background:linear-gradient(135deg,#001a3b,#141414)">
+                                <div class="card__badge-award">⭐ Golden Globe</div>
+                                <div class="card__title-overlay">The Crown</div>
+                            </div>
+                            <div class="card__info">
+                                <p class="card__name">The Crown</p>
+                                <div class="card__meta"><span class="card__match">94% Match</span><span
+                                        class="card__age">TV-MA</span><span class="card__seasons">6 Seasons</span></div>
+                                <div class="card__genres">Historical · Drama</div>
+                            </div>
+                        </div>
+                        <div class="card" role="listitem" tabindex="0" id="card-a3" style="--card-color:#3a0a00">
+                            <div class="card__inner" style="background:linear-gradient(135deg,#3a0a00,#141414)">
+                                <div class="card__badge-award">⭐ BAFTA</div>
+                                <div class="card__title-overlay">Peaky Blinders</div>
+                            </div>
+                            <div class="card__info">
+                                <p class="card__name">Peaky Blinders</p>
+                                <div class="card__meta"><span class="card__match">96% Match</span><span
+                                        class="card__age">TV-MA</span><span class="card__seasons">6 Seasons</span></div>
+                                <div class="card__genres">Crime · Drama</div>
+                            </div>
+                        </div>
+                        <div class="card" role="listitem" tabindex="0" id="card-a4" style="--card-color:#002b1a">
+                            <div class="card__inner" style="background:linear-gradient(135deg,#002b1a,#141414)">
+                                <div class="card__badge-award">⭐ Emmy</div>
+                                <div class="card__title-overlay">Squid Game</div>
+                            </div>
+                            <div class="card__info">
+                                <p class="card__name">Squid Game</p>
+                                <div class="card__meta"><span class="card__match">99% Match</span><span
+                                        class="card__age">TV-MA</span><span class="card__seasons">2 Seasons</span></div>
+                                <div class="card__genres">Thriller · Korean</div>
+                            </div>
+                        </div>
+                        <div class="card" role="listitem" tabindex="0" id="card-a5" style="--card-color:#1a001a">
+                            <div class="card__inner" style="background:linear-gradient(135deg,#1a001a,#141414)">
+                                <div class="card__badge-award">⭐ Critics Choice</div>
+                                <div class="card__title-overlay">Mindhunter</div>
+                            </div>
+                            <div class="card__info">
+                                <p class="card__name">Mindhunter</p>
+                                <div class="card__meta"><span class="card__match">95% Match</span><span
+                                        class="card__age">TV-MA</span><span class="card__seasons">2 Seasons</span></div>
+                                <div class="card__genres">Crime · Drama</div>
+                            </div>
+                        </div>
+                        <div class="card" role="listitem" tabindex="0" id="card-a6" style="--card-color:#001a1a">
+                            <div class="card__inner" style="background:linear-gradient(135deg,#001a1a,#141414)">
+                                <div class="card__badge-award">⭐ Emmy</div>
+                                <div class="card__title-overlay">Ozark</div>
+                            </div>
+                            <div class="card__info">
+                                <p class="card__name">Ozark</p>
+                                <div class="card__meta"><span class="card__match">93% Match</span><span
+                                        class="card__age">TV-MA</span><span class="card__seasons">4 Seasons</span></div>
+                                <div class="card__genres">Crime · Drama</div>
+                            </div>
+                        </div>
+                    </div>
+                    <button class="row__nav row__nav--next" aria-label="Scroll right"
+                        data-row="row-awards">&#8250;</button>
+                </div>
+            </div>
+
+        </section><!-- /movie-rows -->
+
+    </main>
+
+    <!--
+      script.js is loaded with defer so it runs after the DOM is fully parsed.
+      This is the recommended way to load scripts — no need for DOMContentLoaded wrappers.
+    -->
+    <script src="script.js" defer></script>
+
+    <!-- Shown only when JavaScript is disabled -->
+    <noscript>
+        <style>
+            .rows-section,
+            .hero__cta-form,
+            .navbar__browse,
+            .row__nav,
+            #get-started-btn {
+                opacity: 0.5;
+                pointer-events: none;
+            }
+        </style>
+        <div style="
+        position:fixed; bottom:0; left:0; right:0; z-index:9999;
+        background:#E50914; color:#fff; text-align:center;
+        padding:10px; font-family:sans-serif; font-size:0.9rem;
+      ">
+            ⚠️ JavaScript is disabled. Some features won’t work. Please enable JS for the full experience.
+        </div>
+    </noscript>
+
+</body>
+
+</html>
